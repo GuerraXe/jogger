@@ -1,0 +1,43 @@
+/* Jogger color system. Blue is the defining brand color. */
+:root {
+  /* Brand blue */
+  --jg-blue-50:  #EAF6FE;
+  --jg-blue-100: #CDEBFD;
+  --jg-blue-300: #6CC6F7;
+  --jg-blue-500: #079FF0; /* primary brand blue: logo, progress, focus rings, large accents */
+  --jg-blue-600: #0587D0; /* hover on brand-blue surfaces */
+  --jg-blue-700: #0070B8; /* primary buttons with white text and blue text on white (AA: 5.2:1) */
+  --jg-blue-800: #075A92;
+
+  /* Dark surfaces: deep navy */
+  --jg-navy-950: #070E1A; /* app background (dark) */
+  --jg-navy-900: #0B1424; /* cards on dark, body text on light */
+  --jg-navy-800: #14223A;
+  --jg-navy-700: #22334F;
+
+  /* Light surfaces: white + cool grays */
+  --jg-white:    #FFFFFF;
+  --jg-gray-50:  #F5F8FC;
+  --jg-gray-100: #EBF0F6;
+  --jg-gray-200: #DCE3ED;
+  --jg-gray-300: #BAC5D4;
+  --jg-gray-500: #6B7A90;
+  --jg-gray-700: #3B4759;
+
+  /* Secondary accents: used sparingly */
+  --jg-xp:        #FFB020; /* XP, points, rewards */
+  --jg-milestone: #FF6B4A; /* milestones, achievements, Personal Best */
+  --jg-mastery:   #16C79A; /* mastered / correct / complete */
+  --jg-streak:    #8B5CF6; /* daily-run streaks */
+  --jg-danger:    #E5484D; /* errors, incorrect answers */
+
+  /* Semantic aliases */
+  --jg-primary:        var(--jg-blue-700);
+  --jg-primary-hover:  var(--jg-blue-800);
+  --jg-progress:       var(--jg-blue-500);
+  --jg-focus:          var(--jg-blue-500);
+  --jg-brand:          var(--jg-blue-500);
+
+  --jg-font-sans: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --jg-radius: 14px;
+}

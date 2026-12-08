@@ -1,0 +1,26 @@
+[
+  {
+    "file": "cell-biology.pdf",
+    "title": "Introduction to Cell Biology",
+    "subtitle": "BIO 101 lecture notes. Units 1-3: cells, membranes and energy.",
+    "subject": "Biology"
+  },
+  {
+    "file": "intro-psychology.pdf",
+    "title": "Psychology of Memory and Learning",
+    "subtitle": "PSY 110 study guide. How memories form, why we forget, and how we learn.",
+    "subject": "Psychology"
+  },
+  {
+    "file": "general-chemistry.pdf",
+    "title": "General Chemistry: Atoms, Bonds and Reactions",
+    "subtitle": "CHEM 101 course notes. Atomic structure, chemical bonding and stoichiometry.",
+    "subject": "Chemistry"
+  },
+  {
+    "file": "microeconomics.pdf",
+    "title": "Principles of Microeconomics",
+    "subtitle": "ECON 101 lecture notes. Scarcity, supply and demand, and market structures.",
+    "subject": "Economics"
+  }
+]

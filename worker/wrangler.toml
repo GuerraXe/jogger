@@ -1,0 +1,13 @@
+# Jogger AI Worker. Deploy from this folder: npx wrangler deploy
+# Secrets are never written here. Set them with:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put ACCESS_CODE        (optional)
+name = "jogger-ai"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Your GitHub Pages origin (scheme + host, no path), comma-separated if several.
+ALLOWED_ORIGINS = "https://YOUR-GITHUB-NAME.github.io"
+RATE_LIMIT_PER_MIN = "30"

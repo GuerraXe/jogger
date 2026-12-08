@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Jogger">
+<title>Jogger</title>
+<rect width="512" height="512" fill="#079FF0"/>
+<g transform="translate(76.80000000000001 70.80000000000001) scale(0.7)">
+<g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M290 198 L236 300" stroke-width="76"/>
+  <path d="M276 214 L212 240 L168 206" stroke-width="46"/>
+  <path d="M284 214 L350 252 L400 230" stroke-width="46"/>
+  <path d="M246 284 L306 344 L280 414" stroke-width="50"/>
+  <path d="M240 286 L194 372 L114 352" stroke-width="50"/>
+</g>
+<circle cx="318" cy="128" r="44" fill="#FFFFFF"/>
+</g>
+</svg>

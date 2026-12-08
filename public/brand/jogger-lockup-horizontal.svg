@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -166 910 242" width="910" height="242" role="img" aria-label="jogger">
+<title>jogger</title>
+<g transform="translate(0 -166) scale(0.453125)">
+<circle cx="256" cy="256" r="256" fill="#079FF0"/>
+<g transform="translate(-10.240000000000009 -16.24000000000001) scale(1.04)">
+<g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M290 198 L236 300" stroke-width="76"/>
+  <path d="M276 214 L212 240 L168 206" stroke-width="46"/>
+  <path d="M284 214 L350 252 L400 230" stroke-width="46"/>
+  <path d="M246 284 L306 344 L280 414" stroke-width="50"/>
+  <path d="M240 286 L194 372 L114 352" stroke-width="50"/>
+</g>
+<circle cx="318" cy="128" r="44" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(246 0)"><g fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(54 0)"><path d="M0 -88 V30 A30 30 0 0 1 -30 60" stroke="#079FF0"/><circle cx="0" cy="-138" r="15" fill="#079FF0"/></g><g transform="translate(94 0)"><circle cx="50" cy="-50" r="38" stroke="#079FF0"/></g><g transform="translate(210 0)"><circle cx="50" cy="-50" r="38" stroke="#079FF0"/><path d="M88 -88 V22 A38 38 0 0 1 17 41" stroke="#079FF0"/></g><g transform="translate(326 0)"><circle cx="50" cy="-50" r="38" stroke="#079FF0"/><path d="M88 -88 V22 A38 38 0 0 1 17 41" stroke="#079FF0"/></g><g transform="translate(442 0)"><path d="M14 -50 H88 A38 38 0 1 0 80 -26" stroke="#079FF0"/></g><g transform="translate(558 0)"><path d="M12 -12 V-56 A36 36 0 0 1 48 -88 H64" stroke="#079FF0"/></g></g></g>
+</svg>
