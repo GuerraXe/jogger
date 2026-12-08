@@ -64,8 +64,14 @@ test('upload → curriculum → lesson → XP → review → boss → export', a
 
   // 3. Take lessons until the first unit's boss battle opens.
   for (let i = 0; i < 8; i++) {
-    if (await page.getByRole('link', { name: /^Boss battle for/ }).first().isVisible().catch(() => false)) break;
-    await page.getByRole('link', { name: /^(Start|Replay): / }).first().click();
+    // Wait for the map to render one of the two outcomes before deciding: checking
+    // the boss link instantly races the render and then waits forever for a
+    // Start/Replay CTA that never appears once the unit is finished.
+    const boss = page.getByRole('link', { name: /^Boss battle for/ }).first();
+    const nextLesson = page.getByRole('link', { name: /^(Start|Replay): / }).first();
+    await expect(boss.or(nextLesson).first()).toBeVisible({ timeout: 15_000 });
+    if (await boss.isVisible()) break;
+    await nextLesson.click();
     await expect(page).toHaveURL(/\/lesson\//);
     await driveUntil(page, /Lesson complete!/);
     await page.getByRole('button', { name: 'Back to the map' }).click();
