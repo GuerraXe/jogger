@@ -17,7 +17,8 @@ export function Celebrations() {
   const reward = levelUp ? LEVELS[levelUp.level - 1]?.reward : undefined;
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2 px-3" aria-live="polite" role="status">
+      {/* Top on phones; bottom-right on wider screens so toasts never cover the session's progress bar. */}
+      <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2 px-3 sm:inset-x-auto sm:top-auto sm:right-4 sm:bottom-4 sm:w-96 sm:flex-col-reverse sm:items-end sm:px-0" aria-live="polite" role="status">
         {toasts.map((t) =>
           t.kind === 'xp' ? (
             <div key={t.id} className="animate-rise rounded-full bg-xp px-4 py-1.5 text-lg font-black text-navy-950 shadow-lg">

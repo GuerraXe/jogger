@@ -74,23 +74,73 @@ function OrderInput({ q, value, onChange, disabled }: { q: Question; value: stri
   );
 }
 
-function MatchingInput({ q, value, onChange, disabled }: { q: Question; value: Record<string, string>; onChange: (v: Record<string, string>) => void; disabled: boolean }) {
+/**
+ * Matching: the descriptions are listed once, in full, under letters; each term
+ * picks a letter. (Native selects truncated long descriptions.) Once checked,
+ * each row shows whether it was right and which letter was correct.
+ */
+function MatchingInput({ q, value, onChange, disabled, reveal }: { q: Question; value: Record<string, string>; onChange: (v: Record<string, string>) => void; disabled: boolean; reveal: boolean }) {
   const rights = useMemo(() => shuffle((q.pairs ?? []).map((p) => p.right), rng(hashString(q.id + 'r'))), [q]);
+  const letter = (r: string) => String.fromCharCode(65 + rights.indexOf(r));
+  const used = new Set(Object.values(value));
   return (
-    <div className="grid gap-3">
-      {(q.pairs ?? []).map((p) => (
-        <label key={p.left} className="grid gap-1 sm:grid-cols-[minmax(0,180px)_1fr] sm:items-center sm:gap-3">
-          <span className="font-bold">{p.left}</span>
-          <select className="input" value={value[p.left] ?? ''} onChange={(e) => onChange({ ...value, [p.left]: e.target.value })} disabled={disabled}>
-            <option value="">Choose a description…</option>
-            {rights.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </label>
-      ))}
+    <div className="grid gap-4">
+      <ol className="grid gap-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-navy-700 dark:bg-navy-900" aria-label="Descriptions">
+        {rights.map((r) => (
+          <li key={r} className={`flex items-start gap-3 rounded-xl px-2 py-1.5 transition ${used.has(r) && !reveal ? 'opacity-60' : ''}`}>
+            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-50 text-sm font-black text-brand-700 dark:bg-navy-800 dark:text-brand-300">{letter(r)}</span>
+            <span className="leading-snug">{r}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="grid gap-2">
+        {(q.pairs ?? []).map((p) => {
+          const picked = value[p.left];
+          const ok = reveal && picked === p.right;
+          return (
+            <div
+              key={p.left}
+              className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border-2 px-4 py-2.5 ${
+                reveal ? (ok ? 'border-mastery bg-emerald-50 dark:bg-emerald-950/40' : 'border-danger bg-red-50 dark:bg-red-950/40') : 'border-slate-200 bg-white dark:border-navy-700 dark:bg-navy-900'
+              }`}
+            >
+              <span className="min-w-32 flex-1 font-bold">{p.left}</span>
+              <div className="flex items-center gap-1.5">
+                <div className="flex gap-1.5" role="radiogroup" aria-label={`Match for ${p.left}`}>
+                  {rights.map((r) => {
+                    const on = picked === r;
+                    const isAnswer = reveal && r === p.right;
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        aria-label={`${letter(r)}: ${r}`}
+                        title={r}
+                        disabled={disabled}
+                        onClick={() => onChange({ ...value, [p.left]: r })}
+                        className={`grid size-9 place-items-center rounded-xl border-2 text-sm font-black transition ${
+                          isAnswer
+                            ? 'border-mastery bg-mastery text-white'
+                            : on
+                              ? reveal
+                                ? 'border-danger bg-danger text-white'
+                                : 'border-brand-700 bg-brand-700 text-white'
+                              : 'border-slate-200 text-slate-600 hover:border-brand-300 disabled:hover:border-slate-200 dark:border-navy-700 dark:text-slate-300'
+                        }`}
+                      >
+                        {letter(r)}
+                      </button>
+                    );
+                  })}
+                </div>
+                {reveal && (ok ? <Check className="size-5 shrink-0 text-mastery" aria-label="correct" /> : <X className="size-5 shrink-0 text-danger" aria-label={`wrong; the answer is ${letter(p.right)}`} />)}
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -315,7 +365,7 @@ export function QuestionCard({ question: q, concepts, allowHints = true, aiAllow
   } else if (q.type === 'order') {
     input = <OrderInput q={q} value={order} onChange={setOrder} disabled={locked} />;
   } else if (q.type === 'matching') {
-    input = <MatchingInput q={q} value={matching} onChange={setMatching} disabled={locked} />;
+    input = <MatchingInput q={q} value={matching} onChange={setMatching} disabled={locked} reveal={locked} />;
   } else if (q.type === 'flashcard') {
     input = revealed ? (
       <div className="animate-slide rounded-2xl border-2 border-brand-300 bg-brand-50 p-4 dark:border-brand-800 dark:bg-navy-800">
@@ -364,7 +414,7 @@ export function QuestionCard({ question: q, concepts, allowHints = true, aiAllow
           <Badge className="bg-brand-50 text-brand-700 dark:bg-navy-800 dark:text-brand-300">{TYPE_LABEL[q.type]}</Badge>
           {q.origin === 'ai' && <Badge className="bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200">AI-generated</Badge>}
           {q.origin === 'source' && <Badge className="bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200">From your material</Badge>}
-          {concept && <span className="text-sm text-slate-500 dark:text-slate-400">{concept.title}</span>}
+          {/* The concept's title is deliberately not shown here: for "which term…" questions it is the answer. */}
         </div>
         <h2 className="prose-q text-xl font-bold leading-snug sm:text-2xl">{q.prompt}</h2>
       </div>
@@ -398,10 +448,10 @@ export function QuestionCard({ question: q, concepts, allowHints = true, aiAllow
           </div>
           {q.type === 'flashcard' ? (
             !revealed ? (
-              <Button onClick={() => setRevealed(true)}>Flip card</Button>
+              <Button onClick={() => setRevealed(true)} className="ml-auto">Flip card</Button>
             ) : null
           ) : (
-            <Button onClick={submit} disabled={!canSubmit} size="lg">
+            <Button onClick={submit} disabled={!canSubmit} size="lg" className="ml-auto">
               Check
             </Button>
           )}
@@ -467,12 +517,13 @@ export function QuestionCard({ question: q, concepts, allowHints = true, aiAllow
           </div>
           {final.feedback && <p>{final.feedback}</p>}
           {!!final.missing?.length && <p className="text-sm">Missing: {final.missing.join('; ')}</p>}
-          {!correct && graded && !graded.needsJudgement && <p className="prose-q">{graded.feedback.replace(/^Not quite\. /, '')}</p>}
+          {!correct && graded && !graded.needsJudgement && q.type !== 'matching' && <p className="prose-q">{graded.feedback.replace(/^Not quite\. /, '')}</p>}
+          {!correct && graded && q.type === 'matching' && <p>{graded.feedback.split('\n')[0]} The correct letters are marked in green above.</p>}
           {!correct && graded?.needsJudgement && strict && <p className="prose-q text-sm">Model answer: {String(q.expectedAnswer)}</p>}
           {correct && !graded?.needsJudgement && q.type !== 'flashcard' && <p className="prose-q text-sm text-slate-700 dark:text-slate-300">{q.explanation}</p>}
           {confusedTitle && !correct && (
             <p className="text-sm font-semibold">
-              Your answer matches <em>{confusedTitle}</em>, a different concept. Jogger will contrast the two for you.
+              You mixed this up with <em>{confusedTitle}</em>. Jogger will contrast the two for you.
             </p>
           )}
           {outcome?.newMisconception && (

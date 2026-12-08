@@ -20,10 +20,7 @@ async function answerOne(page: Page): Promise<boolean> {
     const radios = page.getByRole('radiogroup', { name: 'Answer choices' }).getByRole('radio');
     if (await radios.count()) await radios.first().click();
     for (const box of await page.getByPlaceholder(/Type your answer|Write your answer/).all()) await box.fill('a guess about the concept');
-    for (const sel of await page.locator('main select').all()) {
-      const opts = await sel.locator('option').all();
-      if (opts.length > 1) await sel.selectOption({ index: 1 });
-    }
+    for (const group of await page.getByRole('radiogroup', { name: /^Match for / }).all()) await group.getByRole('radio').nth(1).click();
     if (await check.isEnabled()) await check.click();
   }
   const rate = page.getByRole('button', { name: /^(Got it|Good)$/ });
